@@ -2,7 +2,7 @@ The `bmdtools` are a collection of minimal applications to capture and playback 
 
 ## Installing
 
-`bmdtools` needs a recent version of [http://libav.org] installed. In order to build it make sure to have the development headers installed (the [Gentoo](http://gentoo.org) users can just `emerge =libav-9999` to get the current libav master, the [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample and libavscale`.
+`bmdtools` needs a recent version of [http://libav.org] installed. In order to build it make sure to have the development headers installed (the [Gentoo](http://gentoo.org) users can just `emerge =libav-9999` to get the current libav master, the [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample libavscale`.
 
 ## Support
 
