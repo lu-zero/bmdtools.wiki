@@ -1,8 +1,110 @@
 The `bmdtools` are a collection of minimal applications to capture and playback using Blackmagic Devices Decklink hardware.
 
-## Installing
+## Setup
 
-`bmdtools` needs a recent version of [libav](http://libav.org) installed. In order to build it make sure to have the development headers installed. The [Gentoo](http://gentoo.org) users can just `emerge =libav-9999` to get the current libav master, the [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-devlibswscale-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample-dev libavscale-dev`.
+`bmdtools` needs a recent version of [libav](http://libav.org) installed. In order to build it make sure to have the development headers installed.
+
+### MacOSX
+#### Prerequisites
+- Use [brew](http://brew.sh) to install `git`, `yasm`, `x264`, `x265` and `fdk-aac`.
+- Build [libav](http://libav.org) from git
+```
+# git clone git://github.com/libav/libav
+# cd libav
+# ./configure --enable-gpl --enable-nonfree --enable-libx264 --enable-libx265 --enable-libfdk-aac
+# make -j 8 && make install
+```
+- Unpack [decklink sdk](https://www.blackmagicdesign.com/support) in a reachable path
+#### Build
+```
+# git clone git://github.com/lu-zero/bmdtools
+# cd bmdtools
+# make SDK_PATH=<path where you unpacked the decklink sdk>/Mac/include
+```
+##### Install
+
+```
+# cp bmdcapture bmdplay /usr/local/bin
+```
+
+### Linux
+The [Gentoo](http://gentoo.org) users can just `emerge =libav-9999` to get the current libav master.
+The [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-devlibswscale-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample-dev libavscale-dev`.
+
+### Building from source
+The common scenario assumes you want to use `x264` to encode the video and `fdk-aac` to encode the audio. You might use `x265` and `opus` as well but they are not supported in many container formats.
+
+The following instructions assume you want to install everything in `/usr/local`.
+
+#### Prerequisites
+The system should provide at least `pkgconf` or `pkg-config`, a `C99` compiler, `gnu make`, `autotools` (in order to build `opus` and `fdk-aac`) and `cmake` (to build `x265`).
+
+##### yasm
+Yasm is needed to build `x264` and `libav`.
+```
+# git clone git://github.com/yasm/yasm
+# cd yasm
+# ./configure
+# make
+# make install
+```
+##### x264
+```
+# git clone git://github.com/videolan/x264
+# cd x264
+# ./configure
+# make
+# make install
+```
+##### x265
+```
+# git clone git://github.com/videolan/x265
+# cd x265/build
+# cmake ../sources
+# make
+# make install
+```
+##### fdk-aac
+```
+# git clone git://git.code.sf.net/p/opencore-amr/fdk-aac
+# cd fdk-aac
+# autoreconf -if
+# ./configure
+# make
+# make install
+```
+##### opus
+```
+# git clone git://git.opus-codec.org/opus.git
+# cd opus
+# autoreconf -if
+# ./configure
+# make
+# make install
+```
+##### libav
+```
+# git clone git://github.com/libav/libav
+# cd libav
+# ./configure --enable-gpl --enable-nonfree --enable-libx264 --enable-libx265 --enable-libfdk-aac
+# make -j 8 && make install
+```
+##### Decklink SDK
+Unpack [decklink sdk](https://www.blackmagicdesign.com/support) in a reachable path
+
+#### Build
+```
+# git clone git://github.com/lu-zero/bmdtools
+# cd bmdtools
+# make SDK_PATH=<path where you unpacked the decklink sdk>/<Target OS>/include
+```
+**Note**: The SDK currently supports Linux and MacOSX. Thus the `<Target OS` can be either `Linux` or `Mac`.
+
+#### Install
+
+```
+# cp bmdcapture bmdplay /usr/local/bin
+```
 
 ## Support
 
