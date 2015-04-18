@@ -36,7 +36,7 @@ The `bmdtools` are a collection of minimal applications to capture and playback 
 ### Linux
 
 The [Gentoo](http://gentoo.org) users can just `emerge =libav-9999` to get the current libav master.
-The [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-devlibswscale-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample-dev libavscale-dev`.
+The [Ubuntu](http://ubuntu.com) and related distribution can leverage [this](https://launchpad.net/~motumedia/+archive/ubuntu/libav-daily) repository and `apt-get install libavformat-dev libswscale-dev` to get everything that is needed, in the future you might need to `apt-get install libavresample-dev libavscale-dev`.
 
 ### Building from source
 
