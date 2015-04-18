@@ -63,7 +63,7 @@ Yasm is needed to build `x264` and `libav`.
 ##### x264
 
 ```
-# git clone git://github.com/videolan/x264
+# git clone git://github.com/videolan/x264.git
 # cd x264
 # ./configure
 # make
