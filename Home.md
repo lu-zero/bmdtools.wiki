@@ -75,7 +75,7 @@ Yasm is needed to build `x264` and `libav`.
 ```
 # git clone git://github.com/videolan/x265
 # cd x265/build
-# cmake ../sources
+# cmake ../source
 # make
 # make install
 
