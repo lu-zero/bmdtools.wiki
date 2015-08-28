@@ -32,8 +32,9 @@ avconv -i <real time source> -c:v rawvideo -pix_fmt uyvy422 -c:a pcm_s16le -ar 4
 ```
 
 ### Audio
-Depending on the amount of audio channels you use you might need to `join` the audio to feed it to `bmdplay`. 
+Depending on the amount of audio channels you use you might need to `join` the audio to feed it to `bmdplay`.
 
 ```
-avconv -i <real time source> -af join 16:16c -c:v rawvideo -pix_fmt uyvy422 -c:a pcm_s16le -ar 48000 -f nut -f_strict experimental -syncpoints none - | ./bmdplay -f pipe:0
+avconv -i <real time source> -af join=16:16c -c:v rawvideo -pix_fmt uyvy422 -c:a pcm_s16le -ar 48000 -f nut -f_strict experimental -syncpoints none - | ./bmdplay -f pipe:0
 ```
+> The above command joins 16 mono tracks.
