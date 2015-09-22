@@ -22,6 +22,9 @@ bmdcapture ${options} -c 16 -f pipe:1 | avconv -vsync passthrough -i - -af chann
 ### Ancillary data
 The 10bit pixel format is required if you need to capture the [ancillary](https://github.com/lu-zero/bmdtools/tree/ancillary) information from SDI-HD, such as subtitles, in that case you need to use the matching [libav](https://github.com/lu-zero/libav/tree/ancillary) branch.
 
+### Day/Week-long recording
+According to some reports some setups might get some input glitches over time, adding `-re` seems to smooth them out. (Many thanks to **Antonio** from [TodoStreaming](todostreaming.es) for testing various options over weeks and reporting the results!)
+
 ## Playback
 `bmdplay` takes the same raw data `bmdcapture` and plays it back in real time. If the data provided does not match the set playback rate the system will close itself as safety measure.
 
