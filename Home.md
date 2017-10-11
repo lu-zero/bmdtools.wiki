@@ -7,7 +7,7 @@ The `bmdtools` are a collection of minimal applications to capture and playback 
 ### MacOSX
 #### Prerequisites
 
-- Use [brew](http://brew.sh) to install `git`, `yasm`, `x264`, `x265` and `fdk-aac`.
+- Use [brew](http://brew.sh) to install `git`, `nasm`, `x264`, `x265` and `fdk-aac`.
 - Build [libav](http://libav.org) from git
 
 ```
