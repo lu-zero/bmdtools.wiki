@@ -48,13 +48,14 @@ The following instructions assume you want to install everything in `/usr/local`
 
 The system should provide at least `pkgconf` or `pkg-config`, a `C99` compiler, `gnu make`, `autotools` (in order to build `opus` and `fdk-aac`) and `cmake` (to build `x265`).
 
-##### yasm
+##### nasm
 
-Yasm is needed to build `x264` and `libav`.
+[nasm](http://www.nasm.us/) is needed to build `x264` and `libav`.
 
 ```
-# git clone git://github.com/yasm/yasm
-# cd yasm
+# git clone git://repo.or.cz/nasm.git
+# cd nasm
+# autoreconf -ivf
 # ./configure
 # make
 # make install
@@ -65,7 +66,7 @@ Yasm is needed to build `x264` and `libav`.
 ```
 # git clone git://github.com/videolan/x264.git
 # cd x264
-# ./configure
+# ./configure --enable-static --disable-lavf
 # make
 # make install
 ```
